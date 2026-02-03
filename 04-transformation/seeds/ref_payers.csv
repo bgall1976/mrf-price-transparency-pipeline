@@ -1,0 +1,16 @@
+payer_name,payer_display_name,payer_type
+AETNA,Aetna,Commercial
+UNITED HEALTHCARE,UnitedHealthcare,Commercial
+UNITEDHEALTH,UnitedHealthcare,Commercial
+UHC,UnitedHealthcare,Commercial
+CIGNA,Cigna,Commercial
+ANTHEM,Anthem Blue Cross Blue Shield,Commercial
+BLUE CROSS,Blue Cross Blue Shield,Commercial
+BCBS,Blue Cross Blue Shield,Commercial
+HUMANA,Humana,Commercial
+KAISER,Kaiser Permanente,HMO
+CENTENE,Centene,Medicaid Managed Care
+MOLINA,Molina Healthcare,Medicaid Managed Care
+WELLCARE,WellCare,Medicaid Managed Care
+MEDICARE,Medicare,Government
+MEDICAID,Medicaid,Government

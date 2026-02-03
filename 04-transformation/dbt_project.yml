@@ -1,0 +1,62 @@
+name: 'mrf_transparency'
+version: '1.0.0'
+config-version: 2
+
+profile: 'mrf_transparency'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  # Date range for filtering
+  min_effective_date: '2023-01-01'
+  
+  # Toggle for demo mode (limited data)
+  is_demo: true
+  demo_row_limit: 10000
+
+models:
+  mrf_transparency:
+    +materialized: view
+    
+    staging:
+      +materialized: view
+      +schema: staging
+      +tags: ['staging']
+      
+    intermediate:
+      +materialized: ephemeral
+      +tags: ['intermediate']
+      
+    marts:
+      core:
+        +materialized: table
+        +schema: marts
+        +tags: ['core', 'marts']
+        
+      analytics:
+        +materialized: table
+        +schema: analytics
+        +tags: ['analytics', 'aggregates']
+
+seeds:
+  mrf_transparency:
+    +schema: reference
+    ref_billing_codes:
+      +column_types:
+        billing_code: varchar(10)
+    ref_payers:
+      +column_types:
+        payer_id: varchar(50)
+
+snapshots:
+  mrf_transparency:
+    +target_schema: snapshots

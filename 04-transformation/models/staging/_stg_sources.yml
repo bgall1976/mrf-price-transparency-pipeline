@@ -1,0 +1,43 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Raw MRF data from ingestion layer"
+    schema: "{{ target.schema }}"
+    tables:
+      - name: raw_negotiated_rates
+        description: "Flattened negotiated rate records from MRF files"
+        columns:
+          - name: rate_id
+            description: "Unique identifier for the rate record"
+            tests:
+              - not_null
+          - name: payer_name
+            description: "Insurance company name"
+          - name: billing_code
+            description: "CPT/HCPCS billing code"
+          - name: negotiated_rate
+            description: "Negotiated rate amount"
+          - name: provider_npi
+            description: "Provider National Provider Identifier"
+            
+      - name: raw_providers
+        description: "Provider data from NPPES and MRF files"
+        columns:
+          - name: npi
+            description: "National Provider Identifier"
+            tests:
+              - not_null
+              
+      - name: raw_mrf_metadata
+        description: "MRF file-level metadata"
+
+  - name: reference
+    description: "Reference/lookup tables"
+    schema: "{{ target.schema }}"
+    tables:
+      - name: ref_billing_codes
+        description: "CPT/HCPCS code descriptions"
+        
+      - name: ref_payers
+        description: "Payer name standardization"
